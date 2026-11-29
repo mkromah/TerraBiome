@@ -61,7 +61,7 @@ Desktop browsers are recommended. Mobile compatibility and the full revised camp
 
 TerraBiome uses HTML5, CSS and vanilla JavaScript, with the Canvas API for pixel-art rendering, SVG for scientific illustrations, the Web Audio API for procedural audio and localStorage for game progress.
 
-The release package contains the following modules. Source files are planned for upload to this repository; they are not included in this initial README commit.
+The version 2.0 source code is available in this repository and is organized into the following modules.
 
 | File | Purpose |
 | --- | --- |
@@ -74,9 +74,11 @@ The release package contains the following modules. Source files are planned for
 | `audio.js` | Adaptive ambient music and volume controls |
 | `science.js` | Scientific references, limitations and development credits |
 
-Once the source files are uploaded, the game can be served locally from the repository root using Python:
+Clone the repository and serve the game locally using Python (no additional dependencies are required):
 
 ```bash
+git clone https://github.com/mkromah/TerraBiome.git
+cd TerraBiome
 python -m http.server 8000
 ```
 
@@ -104,7 +106,7 @@ The game was submitted by email and acknowledged by an event organizer. No judgi
 
 ## Project status and license
 
-Version 2.0 is playable on [itch.io](https://mkromah.itch.io/terrabiome). Repository source code, gameplay screenshots and additional documentation are pending upload. A software license has not yet been selected; public repository visibility does not itself grant permission to reuse or redistribute the project.
+Version 2.0 is playable on [itch.io](https://mkromah.itch.io/terrabiome). The game source code is available in this repository. Gameplay screenshots and additional documentation are pending upload. A software license has not yet been selected; public repository visibility does not itself grant permission to reuse or redistribute the project.
 
 ---
 
