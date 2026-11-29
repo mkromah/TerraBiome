@@ -6,6 +6,7 @@
 ![HTML5](https://img.shields.io/badge/HTML5-Browser%20Game-E34F26)
 ![Version](https://img.shields.io/badge/Game-v2.0-527A48)
 ![Hackathon](https://img.shields.io/badge/SOILSCAPE-2026-89743E)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 **Play TerraBiome for free:** [Itch.io](https://mkromah.itch.io/terrabiome) · [GitHub Pages](https://mkromah.github.io/TerraBiome/) · [Download v2.0.0](https://github.com/mkromah/TerraBiome/releases/tag/v2.0.0)
 
@@ -106,7 +107,9 @@ The game was submitted by email and acknowledged by an event organizer. No judgi
 
 ## Project status and license
 
-Version 2.0 is playable on [itch.io](https://mkromah.itch.io/terrabiome) and [GitHub Pages](https://mkromah.github.io/TerraBiome/). The packaged game is available from [GitHub Releases](https://github.com/mkromah/TerraBiome/releases/tag/v2.0.0). The game source code is available in this repository.  A software license has not yet been selected; public repository visibility does not itself grant permission to reuse or redistribute the project.
+Version 2.0 is playable on [itch.io](https://mkromah.itch.io/terrabiome) and [GitHub Pages](https://mkromah.github.io/TerraBiome/). The packaged game is available from [GitHub Releases](https://github.com/mkromah/TerraBiome/releases/tag/v2.0.0). The game source code is available in this repository.
+
+The source code and associated software documentation are licensed under the [MIT License](LICENSE), to the extent the developer holds the relevant rights. Promotional artwork is not included in this license grant; third-party materials, if any, remain subject to their own terms.
 
 ---
 
