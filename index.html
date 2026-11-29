@@ -1,0 +1,1008 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TerraBiome | The Invisible Kingdom</title>
+
+<style>
+
+:root {
+    --bg: #0c1712;
+    --panel: #17271e;
+    --border: #3d5944;
+    --green: #b5df8b;
+    --gold: #e5c78b;
+    --text: #e8efdf;
+    --muted: #9aaf9e;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    background: radial-gradient(
+        ellipse at top,
+        #243c2a,
+        #0c1712 70%
+    );
+    color: var(--text);
+    min-height: 100vh;
+}
+
+button {
+    font: inherit;
+    color: var(--text);
+    background: #294735;
+    border: 1px solid #4f7353;
+    padding: 10px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #3d6346;
+    border-color: var(--green);
+}
+
+button:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.game-shell {
+    max-width: 1500px;
+    margin: auto;
+    padding: 18px;
+}
+
+/* HEADER */
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 18px 22px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 14px;
+}
+
+.brand h1 {
+    margin: 0;
+    color: var(--green);
+    font-size: clamp(24px, 4vw, 36px);
+    letter-spacing: 5px;
+}
+
+.brand p {
+    margin: 5px 0 0;
+    color: var(--gold);
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+.header-controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* PLAYER STATUS */
+
+.status-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.status-item {
+    flex: 1;
+    min-width: 130px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 12px 16px;
+}
+
+.status-item small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.status-item strong {
+    display: block;
+    margin-top: 5px;
+    font-size: 19px;
+    color: var(--gold);
+}
+
+/* MAIN GAME */
+
+.game-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 14px;
+}
+
+.world-panel {
+    min-width: 0;
+}
+
+.world-header {
+    padding: 12px 16px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px 10px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.world-header span {
+    color: var(--green);
+    font-size: 13px;
+}
+
+.canvas-container {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #1c2c22;
+}
+
+#worldCanvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    image-rendering: pixelated;
+    touch-action: none;
+}
+
+.world-caption {
+    padding: 12px 16px;
+    background: #13231b;
+    border: 1px solid var(--border);
+    border-radius: 0 0 10px 10px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* SIDE PANELS */
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+}
+
+.panel h2 {
+    color: var(--green);
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    margin: 0 0 14px;
+}
+
+.chapter-label {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+#missionTitle {
+    font-size: 19px;
+    margin: 7px 0;
+}
+
+#missionDescription {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.objective {
+    padding: 9px 0;
+    border-bottom: 1px solid #2b4132;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.metric {
+    margin-bottom: 14px;
+}
+
+.metric-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.metric-track {
+    height: 7px;
+    background: #304438;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.metric-fill {
+    height: 100%;
+    border-radius: 6px;
+    transition: width 0.4s ease;
+}
+
+/* ACTION BAR */
+
+.action-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+    margin-top: 14px;
+}
+
+.action-button {
+    padding: 13px 8px;
+    text-align: center;
+}
+
+.action-button span {
+    display: block;
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.action-button small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+.lens-button {
+    border-color: #8dbac1;
+    background: #25414a;
+}
+
+/* FIELD OBSERVATIONS */
+
+.observation {
+    margin-top: 14px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.observation h2 {
+    margin: 0 0 8px;
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 1.5px;
+}
+
+.observation p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* MOVEMENT CONTROLS */
+
+.movement-controls {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin: 15px 0;
+}
+
+.movement-controls button {
+    min-width: 45px;
+    touch-action: none;
+}
+
+/* DIALOG WINDOWS */
+
+dialog {
+    background: #17271e;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    width: min(620px, 92vw);
+    max-height: 85vh;
+    padding: 24px;
+}
+
+dialog::backdrop {
+    background: #000a;
+}
+
+dialog h2 {
+    color: var(--green);
+}
+
+dialog p {
+    line-height: 1.7;
+}
+
+.dialog-close {
+    float: right;
+}
+
+/* FOOTER */
+
+footer {
+    margin-top: 24px;
+    border-top: 1px solid var(--border);
+    padding: 24px 10px;
+    text-align: center;
+}
+
+footer .credit {
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+footer p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* MOBILE */
+
+@media (max-width: 950px) {
+    .game-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 550px) {
+    .game-shell {
+        padding: 8px;
+    }
+
+    .sidebar {
+        grid-template-columns: 1fr;
+    }
+
+    .action-bar {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
+
+    /* =========================================
+       TERRABIOME — COMPACT GAMING INTERFACE
+       ========================================= */
+
+    .game-shell {
+        max-width: 1600px;
+        padding: 12px;
+    }
+
+    .game-header {
+        padding: 10px 18px;
+        margin-bottom: 10px;
+    }
+
+    .brand h1 {
+        font-size: 29px;
+    }
+
+    .status-bar {
+        gap: 8px;
+        margin-bottom: 10px;
+    }
+
+    .status-item {
+        padding: 8px 12px;
+    }
+
+    .status-item strong {
+        font-size: 17px;
+    }
+
+    .game-layout {
+        gap: 10px;
+    }
+
+    .world-header {
+        padding: 8px 12px;
+    }
+
+    .world-caption {
+        padding: 7px 12px;
+        font-size: 11px;
+    }
+
+    .action-bar {
+        margin-top: 8px;
+        gap: 7px;
+    }
+
+    .action-button {
+        padding: 8px;
+        font-size: 13px;
+    }
+
+    .action-button span {
+        font-size: 20px;
+        margin-bottom: 2px;
+    }
+
+    .movement-controls {
+        margin: 8px 0;
+    }
+
+    .movement-controls button {
+        padding: 7px 12px;
+    }
+
+    .observation {
+        margin-top: 8px;
+        padding: 10px 12px;
+    }
+
+    .observation p {
+        font-size: 12px;
+    }
+
+    .panel {
+        padding: 12px;
+    }
+
+    .panel h2 {
+        font-size: 13px;
+        margin-bottom: 8px;
+    }
+
+    .objective {
+        padding: 6px 0;
+        font-size: 12px;
+    }
+
+    .metric {
+        margin-bottom: 9px;
+    }
+
+    .metric-track {
+        height: 6px;
+    }
+
+    .sidebar {
+        gap: 10px;
+    }
+
+    .canvas-container {
+        background: #101d17;
+    }
+
+    #worldCanvas {
+        margin: auto;
+    }
+
+    @media (min-width: 951px) {
+        #worldCanvas {
+            width: min(
+                100%,
+                max(440px, calc(177.78vh - 500px))
+            );
+            height: auto;
+        }
+
+        .sidebar {
+            max-height: 76vh;
+            overflow-y: auto;
+        }
+    }
+
+    #inventoryDialog {
+        padding: 18px !important;
+        max-height: 90vh !important;
+    }
+
+    .bio-inspection {
+        padding: 10px !important;
+        margin: 10px 0 !important;
+    }
+
+    .bio-inspection svg {
+        max-height: 220px;
+    }
+
+    .bio-reading {
+        font-size: 12px !important;
+        padding: 8px !important;
+    }
+
+    dialog p {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    footer {
+        margin-top: 12px;
+        padding: 12px;
+    }
+
+    ::-webkit-scrollbar {
+        width: 7px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: #13231b;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: #52715a;
+        border-radius: 8px;
+    }
+    /* TERRABIOME — FINAL INTERFACE POLISH */
+
+    #storyDialog,
+    #scienceDialog {
+        box-sizing: border-box;
+        max-height: 90dvh;
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #64875b #17291f;
+    }
+
+    #storyDialog {
+        padding: 20px !important;
+    }
+
+    #storyDialog .story-art {
+        max-height: 110px;
+        margin: 12px 0;
+    }
+
+    #storyDialog .story-narrative {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    #storyDialog .story-mission {
+        margin: 12px 0;
+        padding: 12px;
+    }
+
+    #storyDialog .story-credit {
+        margin-top: 12px;
+    }
+
+    .header-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+    }
+
+    button {
+        transition: background-color 0.15s,
+                    border-color 0.15s;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    a:focus-visible {
+        outline: 2px solid #b5df8b;
+        outline-offset: 3px;
+    }
+
+    @media (max-width: 768px) {
+        .header-controls {
+            justify-content: center;
+        }
+
+        #storyDialog,
+        #scienceDialog {
+            max-width: 94vw;
+            padding: 14px !important;
+        }
+
+        #volumeSlider {
+            width: 65px !important;
+        }
+</style>
+</head>
+
+<body>
+
+<main class="game-shell">
+
+    <header class="game-header">
+
+        <div class="brand">
+            <h1>TerraBiome</h1>
+            <p>THE INVISIBLE KINGDOM</p>
+        </div>
+
+        <div class="header-controls">
+            <button id="helpBtn">How to Play</button>
+            <button id="journalBtn">📖 Journal</button>
+            <button id="soundBtn" aria-pressed="false">
+                Sound: Off
+            </button>
+            <button id="restartBtn">Restart</button>
+        </div>
+
+    </header>
+
+    <section class="status-bar" aria-label="Player status">
+
+        <div class="status-item">
+            <small>Day</small>
+            <strong id="dayValue">01 / 12</strong>
+        </div>
+
+        <div class="status-item">
+            <small>Energy</small>
+            <strong id="energyValue">100%</strong>
+        </div>
+
+        <div class="status-item">
+            <small>Weather</small>
+            <strong id="weatherValue">☀ Clear</strong>
+        </div>
+
+        <div class="status-item">
+            <small>Discoveries</small>
+            <strong id="discoveryValue">0 / 6</strong>
+        </div>
+
+        <div class="status-item">
+            <small>Soil Health</small>
+            <strong id="healthValue">32%</strong>
+        </div>
+
+    </section>
+
+    <div class="game-layout">
+
+        <section class="world-panel">
+
+            <div class="world-header">
+                <strong id="zoneName">The Forgotten Meadow</strong>
+                <span id="lensStatus">BioLens: Inactive</span>
+            </div>
+
+            <div class="canvas-container">
+                <canvas
+                    id="worldCanvas"
+                    width="960"
+                    height="540"
+                    tabindex="0"
+                    aria-label="Interactive soil ecosystem game">
+                    Your browser does not support canvas.
+                </canvas>
+            </div>
+
+            <div class="world-caption">
+                Move: WASD or Arrow Keys ·
+                Interact: E ·
+                BioLens: B
+            </div>
+
+            <div class="action-bar">
+
+                <button class="action-button" id="interactBtn">
+                    <span>✋</span>
+                    Interact
+                    <small>E key</small>
+                </button>
+
+                <button class="action-button lens-button" id="lensBtn">
+                    <span>🔬</span>
+                    BioLens
+                    <small>B key</small>
+                </button>
+
+                <button class="action-button" id="inventoryBtn">
+                    <span>🎒</span>
+                    Inventory
+                    <small>Resources</small>
+                </button>
+
+                <button class="action-button" id="nextDayBtn">
+                    <span>🌙</span>
+                    End Day
+                    <small>Advance time</small>
+                </button>
+
+            </div>
+
+            <div class="movement-controls"
+                 aria-label="Movement controls">
+
+                <button data-move="left" aria-label="Move left">◀</button>
+                <button data-move="up" aria-label="Move up">▲</button>
+                <button data-move="down" aria-label="Move down">▼</button>
+                <button data-move="right" aria-label="Move right">▶</button>
+
+            </div>
+
+            <section class="observation" aria-live="polite">
+
+                <h2>FIELD OBSERVATION</h2>
+
+                <p id="observationText">
+                    Something is wrong beneath the meadow.
+                    Explore the soil and discover what its
+                    hidden inhabitants need to survive.
+                </p>
+
+            </section>
+
+        </section>
+
+        <aside class="sidebar">
+
+            <section class="panel">
+
+                <h2>CURRENT MISSION</h2>
+
+                <div class="chapter-label">
+                    CHAPTER I
+                </div>
+
+                <h3 id="missionTitle">
+                    The Silent Soil
+                </h3>
+
+                <p id="missionDescription">
+                    Restore life to a degraded ecosystem
+                    by investigating its hidden ecological
+                    relationships.
+                </p>
+
+                <div id="missionObjectives">
+
+                    <div class="objective">
+                        ○ Discover the decomposers
+                    </div>
+
+                    <div class="objective">
+                        ○ Investigate damaged roots
+                    </div>
+
+                    <div class="objective">
+                        ○ Restore nutrient cycling
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="panel">
+
+                <h2>ECOSYSTEM MONITOR</h2>
+
+                <div id="ecosystemMetrics">
+
+                    <div class="metric">
+                        <div class="metric-label">
+                            <span>Moisture</span>
+                            <span id="waterText">40</span>
+                        </div>
+                        <div class="metric-track">
+                            <div id="waterBar" class="metric-fill"
+                                 style="width:40%;background:#79c9ed">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="metric">
+                        <div class="metric-label">
+                            <span>Organic carbon</span>
+                            <span id="carbonText">28</span>
+                        </div>
+                        <div class="metric-track">
+                            <div id="carbonBar" class="metric-fill"
+                                 style="width:28%;background:#d5ab77">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="metric">
+                        <div class="metric-label">
+                            <span>Microbial activity</span>
+                            <span id="microbesText">25</span>
+                        </div>
+                        <div class="metric-track">
+                            <div id="microbesBar" class="metric-fill"
+                                 style="width:25%;background:#b1e778">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="metric">
+                        <div class="metric-label">
+                            <span>Fungal networks</span>
+                            <span id="fungiText">18</span>
+                        </div>
+                        <div class="metric-track">
+                            <div id="fungiBar" class="metric-fill"
+                                 style="width:18%;background:#d9a7f4">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="metric">
+                        <div class="metric-label">
+                            <span>Available nitrogen</span>
+                            <span id="nitrogenText">28</span>
+                        </div>
+                        <div class="metric-track">
+                            <div id="nitrogenBar" class="metric-fill"
+                                 style="width:28%;background:#a9db86">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="metric">
+                        <div class="metric-label">
+                            <span>Available phosphorus</span>
+                            <span id="phosphorusText">20</span>
+                        </div>
+                        <div class="metric-track">
+                            <div id="phosphorusBar" class="metric-fill"
+                                 style="width:20%;background:#c2a2ed">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="metric">
+                        <div class="metric-label">
+                            <span>Soil structure</span>
+                            <span id="structureText">32</span>
+                        </div>
+                        <div class="metric-track">
+                            <div id="structureBar" class="metric-fill"
+                                 style="width:32%;background:#d99a82">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="metric">
+                        <div class="metric-label">
+                            <span>Plant vitality</span>
+                            <span id="plantText">30</span>
+                        </div>
+                        <div class="metric-track">
+                            <div id="plantBar" class="metric-fill"
+                                 style="width:30%;background:#8bdb86">
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <small style="color:#9aaf9e">
+                    Simplified ecological game indicators.
+                </small>
+
+            </section>
+
+        </aside>
+
+    </div>
+
+    <footer>
+
+        <div class="credit">BY M.A. KROMAH</div>
+
+        <p>
+            SOILSCAPE GAME HACKATHON 2026
+        </p>
+
+        <p>
+            UNDERGROUND — Design the Invisible
+        </p>
+
+        <p>
+            Explore the unseen. Restore the living.
+        </p>
+
+    </footer>
+
+</main>
+
+<dialog id="journalDialog">
+    <button class="dialog-close" data-close="journalDialog">
+        Close
+    </button>
+    <h2>Scientific Field Journal</h2>
+    <div id="journalContent">
+        Explore the underground ecosystem to unlock discoveries.
+    </div>
+</dialog>
+
+<dialog id="inventoryDialog">
+    <button class="dialog-close" data-close="inventoryDialog">
+        Close
+    </button>
+    <h2>Inventory</h2>
+    <div id="inventoryContent"></div>
+</dialog>
+
+<dialog id="helpDialog">
+    <button class="dialog-close" data-close="helpDialog">
+        Close
+    </button>
+    <h2>Welcome, Soil Guardian</h2>
+
+    <p>
+        Beneath your feet lies an extraordinary living world.
+        Its inhabitants are struggling, and the meadow
+        depends on their survival.
+    </p>
+
+    <p>
+        Explore, investigate with the BioLens, discover
+        ecological relationships and make responsible
+        restoration decisions.
+    </p>
+
+    <p>
+        Use WASD or the arrow keys to move,
+        E to interact and B to activate the BioLens.
+    </p>
+
+    <p>
+        This game uses simplified ecological processes
+        for educational purposes.
+    </p>
+</dialog>
+
+    <script src="v2.js?version=2.1"></script>
+    <script src="balance.js"></script>
+    <script src="visuals.js"></script>
+    <script src="biolens.js"></script>
+    <script src="story.js"></script>
+    <script src="audio.js"></script>
+    <script src="science.js"></script>
+</body>
+</html>
