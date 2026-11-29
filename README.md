@@ -7,7 +7,7 @@
 ![Version](https://img.shields.io/badge/Game-v2.0-527A48)
 ![Hackathon](https://img.shields.io/badge/SOILSCAPE-2026-89743E)
 
-**[Play TerraBiome for free in your browser](https://mkromah.itch.io/terrabiome)**
+**Play TerraBiome for free:** [Itch.io](https://mkromah.itch.io/terrabiome) · [GitHub Pages](https://mkromah.github.io/TerraBiome/) · [Download v2.0.0](https://github.com/mkromah/TerraBiome/releases/tag/v2.0.0)
 
 ## Overview
 
@@ -106,7 +106,7 @@ The game was submitted by email and acknowledged by an event organizer. No judgi
 
 ## Project status and license
 
-Version 2.0 is playable on [itch.io](https://mkromah.itch.io/terrabiome). The game source code is available in this repository. Gameplay screenshots and additional documentation are pending upload. A software license has not yet been selected; public repository visibility does not itself grant permission to reuse or redistribute the project.
+Version 2.0 is playable on [itch.io](https://mkromah.itch.io/terrabiome) and [GitHub Pages](https://mkromah.github.io/TerraBiome/). The packaged game is available from [GitHub Releases](https://github.com/mkromah/TerraBiome/releases/tag/v2.0.0). The game source code is available in this repository.  A software license has not yet been selected; public repository visibility does not itself grant permission to reuse or redistribute the project.
 
 ---
 
